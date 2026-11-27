@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="El Respiro es una propuesta de bosque urbano junto al Río Torres, en San José, Costa Rica. Explorá su paisaje, arquitectura y vida cotidiana.">
+<meta name="theme-color" content="#151914">
+<title>El Respiro — Un bosque urbano para San José</title>
+<link rel="icon" href="media/marca.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="recorrido.css?v=10">
+<link rel="stylesheet" href="conceptos.css?v=13">
+<script src="site.js?v=3" defer></script>
+<script src="recorrido.js?v=16" defer></script>
+<script src="conceptos.js?v=14" defer></script>
+<link rel="stylesheet" href="rio-inmersivo.css?v=3">
+<script src="media/rio-inmersivo-texturas.js?v=1" defer></script>
+<script src="media/rio-primer-plano.js?v=1" defer></script>
+<script src="media/rio-enredaderas.js?v=2" defer></script>
+<script src="rio-inmersivo.bundle.js?v=5" defer></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="El Respiro, inicio"><img src="media/logo.png" alt="El Respiro" width="146" height="48"></a>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav"><span>Menú</span><i aria-hidden="true"></i></button>
+  <nav id="nav" aria-label="Navegación principal">
+    <a href="#proyecto">El proyecto</a><a href="#experiencias">Experiencias</a><a href="#plano">Plano maestro</a>
+  </nav>
+  <a class="header-cta" href="#travesia-isla">Maqueta 3D</a>
+</header>
+<main id="contenido">
+  <section class="cinema" id="travesia" aria-label="Recorrido por El Respiro">
+    <div class="cinema-stage">
+      <div class="cinema-world">
+        <div class="scene-media scene-city" aria-hidden="true">
+          <picture><source media="(max-width: 650px)" srcset="media/hero-small.webp"><img src="media/hero.webp" fetchpriority="high" alt=""></picture>
+          <video id="scroll-film" muted playsinline preload="auto" data-src="media/vuelo-scroll.mp4"></video>
+        </div>
+        <div class="scene-media scene-model"><img src="media/planta.webp" alt="" loading="lazy"><div id="scene-three"></div></div>
+        <div class="cinema-grade"></div>
+      </div>
+      <div class="cinema-panels">
+        <div class="cinema-panel is-active" id="cover-copy">
+          <p class="cinema-kicker"><span></span> San José, Costa Rica</p>
+          <h1><span>La ciudad</span><em>respira.</em></h1>
+          <p class="cinema-copy">Un bosque urbano junto al Río Torres.</p>
+          <p class="cinema-kicker cinema-gesture">Deslizá para avanzar</p>
+        </div>
+        <div class="cinema-panel" id="model-copy" inert>
+          <p class="cinema-kicker model-cue"><span></span> Maqueta interactiva</p>
+          <h2>Entrá al <em>bosque.</em></h2>
+          <p class="cinema-copy">Recorré el parque a pie o despegá para descubrir las diez zonas del proyecto.</p>
+          <div class="model-actions">
+            <button class="cinema-action" data-mode="walk" type="button">Explorar</button>
+          </div>
+          <p class="orbit-message" id="orbit-message" role="status" hidden></p>
+        </div>
+      </div>
+      <div class="cinema-interface">
+        <span class="cinema-credit">Visualización conceptual</span>
+        <a class="cinema-skip" href="#proyecto">Ir al proyecto</a>
+      </div>
+      <div class="tour-ui" hidden>
+        <div class="tour-toolbar">
+          <div class="tour-modes" aria-label="Modo de recorrido">
+            <button type="button" data-switch="walk" aria-pressed="false">Caminar</button>
+            <button type="button" data-switch="fly" aria-pressed="false">Volar</button>
+          </div>
+          <button class="cinema-action" id="tour-exit" type="button">Salir de la maqueta</button>
+        </div>
+        <div class="tour-markers" aria-label="Señales de las zonas"></div>
+        <div class="tour-local">
+          <label for="tour-zone">Ir a una zona</label>
+          <select id="tour-zone"></select>
+          <div class="tour-popup" id="tour-popup" hidden>
+            <strong id="tour-name" aria-live="polite"></strong>
+            <a id="tour-detail" href="#experiencias">Ver galería</a>
+          </div>
+        </div>
+        <div class="tour-controls">
+          <p id="tour-help">Arrastrá para mirar · WASD o flechas para moverte</p>
+          <div class="tour-pad" aria-label="Controles de movimiento">
+            <button type="button" data-move="left" aria-label="Mover a la izquierda">‹</button>
+            <button type="button" data-move="forward" aria-label="Avanzar">↑</button>
+            <button type="button" data-move="back" aria-label="Retroceder">↓</button>
+            <button type="button" data-move="right" aria-label="Mover a la derecha">›</button>
+            <button type="button" data-move="up" aria-label="Subir">Subir</button>
+            <button type="button" data-move="down" aria-label="Bajar">Bajar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cinema-anchor" id="travesia-isla"></div>
+  </section>
+
+  <div class="intro-shell">
+  <section class="intro wrap" id="proyecto" tabindex="-1" aria-label="El proyecto">
+    <div class="intro-text">
+      <p class="eyebrow"><span></span> El proyecto</p>
+      <h2>Donde el río<br>vuelve a <em>unirnos.</em></h2>
+      <p>El Respiro imagina otra manera de vivir San José. A orillas del Río Torres, el bosque y el agua enlazan senderos, pasarelas y una isla que invita a quedarse. Entre los árboles, el proyecto reúne viviendas, espacios de trabajo, comercio y cultura.</p>
+      <a class="text-link" href="#plano">Explorá el plano maestro</a>
+    </div>
+    <figure class="river-photo">
+      <svg class="river-traces" viewBox="0 0 750 765" fill="none" aria-hidden="true" focusable="false">
+        <path d="M-85 715C95 687 88 495 265 482S545 593 665 435 673 117 840 70"/>
+        <path d="M-65 752C133 724 119 527 278 522S570 627 698 467 721 155 864 106"/>
+        <path d="M-42 789C157 768 152 566 291 563S595 663 731 500 768 190 895 143"/>
+        <path d="M-30 827C185 810 191 607 309 608S620 702 762 535 808 227 925 183"/>
+        <path d="M-92 679C64 653 52 458 255 442S514 555 635 406 625 80 807 34"/>
+      </svg>
+      <div class="zone-frames">
+        <img class="zone-frame" src="media/rio-2.webp" alt="El Río Torres entre rocas y ramas iluminadas por el sol" loading="lazy">
+        <img class="zone-frame" src="media/rio-3.webp" alt="El cauce del Río Torres entre orillas cubiertas de vegetación" loading="lazy" hidden>
+        <img class="zone-frame" src="media/rio-1.webp" alt="Agua del Río Torres corriendo entre rocas y hojas de colores" loading="lazy" hidden>
+      </div>
+      <figcaption><span>Fotografía del sitio · Río Torres</span><div class="zone-choices">
+        <button type="button" data-frame="0" aria-label="Primera foto del río" aria-pressed="true">01</button>
+        <button type="button" data-frame="1" aria-label="Segunda foto del río" aria-pressed="false">02</button>
+        <button type="button" data-frame="2" aria-label="Tercera foto del río" aria-pressed="false">03</button>
+      </div></figcaption>
+    </figure>
+  </section>
+
+  </div>
+
+  <section class="zones" id="experiencias" tabindex="-1" aria-label="Las zonas de El Respiro">
+    <div class="zones-head wrap">
+      <p class="eyebrow"><span></span> Las zonas de El Respiro</p>
+      <h2>La vida entre<br><em>los árboles.</em></h2>
+      <nav class="zone-index" aria-label="Ir a una zona"><a href="#senderos">Senderos de la propiedad</a><a href="#apartamentos">Apartamentos con vistas al río</a><a href="#locales-creativos">Locales creativos y gastronómicos</a><a href="#anfiteatro">Anfiteatro El Nido</a><a href="#central-walkway">La Corriente</a><a href="#mercado-tropical">Mercado tropical</a><a href="#edificios-oficinas">Edificios de oficinas</a><a href="#comer-al-aire-libre">Comer al aire libre</a><a href="#patio-permeable">Patio permeable</a><a href="#zona-06">Skatepark y parque familiar</a></nav>
+    </div>
+    <article class="zone zone-side" id="senderos" style="--depth:200svh" aria-labelledby="titulo-senderos">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Paisaje</p>
+          <h3 id="titulo-senderos">Senderos de la propiedad</h3>
+          <p>El bosque se recorre a pie. Los senderos se abren entre los árboles y enlazan pasarelas, miradores y lugares para hacer una pausa.</p>
+          <a class="zone-play" href="media/zonas/senderos.mp4" data-zone-video data-poster="media/zonas/senderos-1.webp" data-title="Senderos de la propiedad">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/senderos-1.webp" alt="El bosque de El Respiro" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/senderos-2.webp" alt="Sendero y paseo de El Respiro" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Senderos de la propiedad" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Senderos de la propiedad" aria-pressed="false">02</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <section class="concepto" aria-labelledby="concepto-rio" data-respiracion>
+      <div class="concepto-fondo">
+        <div class="concepto-arte">
+        <picture class="concepto-plano " data-plano="fijo">
+          <source media="(orientation: portrait)" srcset="media/conceptos/rio-alto.webp">
+          <img src="media/conceptos/rio-ancho.webp" alt="Una avenida de San José se transforma en los rápidos del Río Torres." loading="lazy" decoding="async">
+        </picture>
+        <picture class="concepto-plano concepto-noche" aria-hidden="true">
+          <source media="(orientation: portrait)" srcset="media/conceptos/rio-noche-alto.webp">
+          <img src="media/conceptos/rio-noche-ancho.webp" alt="" loading="lazy" decoding="async">
+        </picture>
+        </div>
+      </div>
+      <div class="concepto-escena">
+        <div class="concepto-velo" aria-hidden="true"></div>
+        <div class="concepto-texto">
+          <p class="eyebrow">Río Torres</p>
+          <h2 id="concepto-rio">La ciudad también puede respirar.</h2>
+        </div>
+      </div>
+    </section>
+    <article class="zone zone-vertical" id="apartamentos" style="--depth:200svh" aria-labelledby="titulo-apartamentos">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Vivienda</p>
+          <h3 id="titulo-apartamentos">Apartamentos con vistas al río</h3>
+          <p>Desde las terrazas de Residencias 24 se abre la vista al corredor verde del Río Torres. Las escenas muestran cómo el paisaje se mete en la vida cotidiana.</p>
+          <a class="zone-play" href="media/zonas/apartamentos.mp4" data-zone-video data-poster="media/zonas/apartamentos-1.webp" data-title="Apartamentos con vistas al río">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/apartamentos-1.webp" alt="Residencias 24 - Vista 01" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/apartamentos-2.webp" alt="Residencias 24 - Interior 02 - Balcon vista norte con oficinas" loading="lazy" class="zone-frame" hidden><img src="media/zonas/apartamentos-3.webp" alt="Residencias 24 - Interior 01 - Reforestacion localizada" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Apartamentos con vistas al río" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Apartamentos con vistas al río" aria-pressed="false">02</button><button type="button" data-frame="2" aria-label="Imagen 3 de Apartamentos con vistas al río" aria-pressed="false">03</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="zone zone-reverse" id="locales-creativos" style="--depth:100svh" aria-labelledby="titulo-locales-creativos">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Creative Retail Pods · F&amp;B Outlets</p>
+          <h3 id="titulo-locales-creativos">Locales creativos y gastronómicos</h3>
+          <p>Pequeños locales para comer, tomar café y descubrir propuestas del barrio. La escala de los pabellones mantiene la vida comercial cerca del paseo.</p>
+          <a class="zone-play" href="media/zonas/locales-creativos.mp4" data-zone-video data-poster="media/zonas/locales-creativos-1.webp" data-title="Locales creativos y gastronómicos">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/locales-creativos-1.webp" alt="Zona 05 - Comercio tropical - Cubierta corregida" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/locales-creativos-2.webp" alt="Zona 05 - Cafe tropical" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Locales creativos y gastronómicos" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Locales creativos y gastronómicos" aria-pressed="false">02</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="zone zone-vertical" id="anfiteatro" style="--depth:300svh" aria-labelledby="titulo-anfiteatro">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Cultura</p>
+          <h3 id="titulo-anfiteatro">Anfiteatro El Nido</h3>
+          <p>Las gradas se abren al bosque. Al anochecer, el anfiteatro se transforma con la luz y las artes escénicas.</p>
+          <a class="zone-play" href="media/zonas/anfiteatro.mp4" data-zone-video data-poster="media/zonas/anfiteatro-1.webp" data-title="Anfiteatro El Nido">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/anfiteatro-1.webp" alt="El Nido - Techo multicolor" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/anfiteatro-2.webp" alt="El Nido - Preview nocturno con danza aerea" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Anfiteatro El Nido" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Anfiteatro El Nido" aria-pressed="false">02</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <section class="concepto" aria-labelledby="concepto-nido" data-luciernagas>
+      <div class="concepto-fondo">
+        <div class="concepto-arte">
+        <picture class="concepto-plano " data-plano="fijo">
+          <source media="(orientation: portrait)" srcset="media/conceptos/nido-alto.webp">
+          <img src="media/conceptos/nido-ancho.webp" alt="Una hoja tropical se abre y sus nervaduras se convierten en las gradas de El Nido." loading="lazy" decoding="async">
+        </picture>
+        </div>
+      </div>
+      <div class="concepto-escena">
+        <div class="concepto-velo" aria-hidden="true"></div>
+        <canvas class="concepto-luciernagas" aria-hidden="true"></canvas>
+        <div class="concepto-texto">
+          <p class="eyebrow">Anfiteatro El Nido</p>
+          <h2 id="concepto-nido">El bosque nos hace un lugar.</h2>
+        </div>
+      </div>
+    </section>
+    <article class="zone zone-reverse" id="central-walkway" style="--depth:300svh" aria-labelledby="titulo-central-walkway">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Paseo central · Central Walkway</p>
+          <h3 id="titulo-central-walkway">La Corriente</h3>
+          <p>El paseo central conecta los espacios del proyecto entre galerías, puentes y terrazas que miran hacia el río.</p>
+          <a class="zone-play" href="media/zonas/central-walkway.mp4" data-zone-video data-poster="media/zonas/central-walkway-1.webp" data-title="La Corriente">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/central-walkway-1.webp" alt="La Corriente - 01 - Paseo junto al agua" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/central-walkway-2.webp" alt="La Corriente - Lugar 01 - Pasaje con puente" loading="lazy" class="zone-frame" hidden><img src="media/zonas/central-walkway-3.webp" alt="La Corriente - 03 - Terraza hacia el valle" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de La Corriente" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de La Corriente" aria-pressed="false">02</button><button type="button" data-frame="2" aria-label="Imagen 3 de La Corriente" aria-pressed="false">03</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="zone zone-side" id="mercado-tropical" style="--depth:200svh" aria-labelledby="titulo-mercado-tropical">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Market Concept</p>
+          <h3 id="titulo-mercado-tropical">Mercado tropical</h3>
+          <p>El mercado reúne pabellones y una plaza de llegada. Entre cubiertas y árboles queda espacio para recorrerlo y sentarse.</p>
+          <a class="zone-play" href="media/zonas/mercado-tropical.mp4" data-zone-video data-poster="media/zonas/mercado-tropical-1.webp" data-title="Mercado tropical">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/mercado-tropical-1.webp" alt="Market tropical - 03 - Pabellon del mercado" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/mercado-tropical-2.webp" alt="Market tropical - 04 - Plaza del mercado" loading="lazy" class="zone-frame" hidden><img src="media/zonas/mercado-tropical-3.webp" alt="Market tropical - 08 - Patio de llegada" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Mercado tropical" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Mercado tropical" aria-pressed="false">02</button><button type="button" data-frame="2" aria-label="Imagen 3 de Mercado tropical" aria-pressed="false">03</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <section class="concepto" aria-labelledby="concepto-corriente" data-destello>
+      <div class="concepto-fondo">
+        <div class="concepto-arte">
+        <picture class="concepto-plano " data-plano="fijo">
+          <source media="(orientation: portrait)" srcset="media/conceptos/corriente-alto.webp">
+          <img src="media/conceptos/corriente-ancho.webp" alt="El agua se eleva y toma la forma de una pasarela de madera." loading="lazy" decoding="async">
+        </picture>
+        <div class="corriente-destello" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="concepto-escena">
+        <div class="concepto-velo" aria-hidden="true"></div>
+        <div class="concepto-texto">
+          <p class="eyebrow">La Corriente</p>
+          <h2 id="concepto-corriente">El río nos vuelve a unir.</h2>
+        </div>
+      </div>
+    </section>
+    <article class="zone zone-vertical" id="edificios-oficinas" style="--depth:200svh" aria-labelledby="titulo-edificios-oficinas">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Trabajo</p>
+          <h3 id="titulo-edificios-oficinas">Edificios de oficinas</h3>
+          <p>Las oficinas se escalonan hacia el paisaje. Sus cubiertas verdes y el paseo comercial conectan el trabajo con el resto del conjunto.</p>
+          <a class="zone-play" href="media/zonas/edificios-oficinas.mp4" data-zone-video data-poster="media/zonas/edificios-oficinas-1.webp" data-title="Edificios de oficinas">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/edificios-oficinas-1.webp" alt="Oficinas - 01 - Desde la ladera" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/edificios-oficinas-2.webp" alt="Oficinas - 03 - Paseo comercial lleno" loading="lazy" class="zone-frame" hidden><img src="media/zonas/edificios-oficinas-3.webp" alt="Oficinas Interior - 02 - Salon de trabajo ejecutivo - Con gente" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Edificios de oficinas" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Edificios de oficinas" aria-pressed="false">02</button><button type="button" data-frame="2" aria-label="Imagen 3 de Edificios de oficinas" aria-pressed="false">03</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="zone zone-reverse" id="comer-al-aire-libre" style="--depth:100svh" aria-labelledby="titulo-comer-al-aire-libre">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Outdoor Dining Areas</p>
+          <h3 id="titulo-comer-al-aire-libre">Comer al aire libre</h3>
+          <p>Mesas junto al sendero y bajo el alero. La vegetación acompaña el paso de la circulación al descanso.</p>
+          <a class="zone-play" href="media/zonas/comer-al-aire-libre.mp4" data-zone-video data-poster="media/zonas/comer-al-aire-libre-1.webp" data-title="Comer al aire libre">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/comer-al-aire-libre-1.webp" alt="El Respiro - Area de comidas - Sendero" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/comer-al-aire-libre-2.webp" alt="El Respiro - Area de comidas - Bajo el alero" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Comer al aire libre" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Comer al aire libre" aria-pressed="false">02</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="zone zone-side" id="patio-permeable" style="--depth:200svh" aria-labelledby="titulo-patio-permeable">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Permeable Courtyard</p>
+          <h3 id="titulo-patio-permeable">Patio permeable</h3>
+          <p>El patio central funciona como lugar de encuentro y paso. La vegetación y las superficies permeables forman parte del espacio compartido.</p>
+          <a class="zone-play" href="media/zonas/patio-permeable.mp4" data-zone-video data-poster="media/zonas/patio-permeable-1.webp" data-title="Patio permeable">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/patio-permeable-1.webp" alt="Patio central - Vida cotidiana" loading="lazy" class="zone-frame is-frame"></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"></div></figcaption>
+        </figure>
+      </div>
+    </article>
+    <section class="concepto" aria-labelledby="concepto-patio">
+      <div class="concepto-fondo">
+        <div class="concepto-arte">
+        <picture class="concepto-plano " data-plano="fijo">
+          <source media="(orientation: portrait)" srcset="media/conceptos/patio-alto.webp">
+          <img src="media/conceptos/patio-ancho.webp" alt="La lluvia asciende desde el patio hacia los jardines elevados de las oficinas." loading="lazy" decoding="async">
+        </picture>
+        <video class="concepto-plano concepto-video" data-plano="pelicula" data-ancho="media/conceptos/patio-ancho.mp4" data-alto="media/conceptos/patio-alto.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+        </div>
+      </div>
+      <div class="concepto-escena">
+        <div class="concepto-velo" aria-hidden="true"></div>
+        <div class="concepto-texto">
+          <p class="eyebrow">Patio permeable</p>
+          <h2 id="concepto-patio">Aquí, la lluvia encuentra su camino.</h2>
+        </div>
+      </div>
+    </section>
+    <article class="zone zone-vertical" id="zona-06" style="--depth:200svh" aria-labelledby="titulo-zona-06">
+      <div class="zone-stage">
+        <div class="zone-shape" aria-hidden="true"></div>
+        <div class="zone-copy">
+          <p class="eyebrow">Zona 06</p>
+          <h3 id="titulo-zona-06">Skatepark y parque familiar</h3>
+          <p>El skatepark y el área de juegos juntan distintas maneras de moverse y pasar tiempo en familia.</p>
+          <a class="zone-play" href="media/zonas/zona-06.mp4" data-zone-video data-poster="media/zonas/zona-06-1.webp" data-title="Skatepark y parque familiar">Ver clip</a>
+        </div>
+        <figure class="zone-visual">
+          <div class="zone-frames"><img src="media/zonas/zona-06-1.webp" alt="Zona 06 - Vista 01 - Skatepark y parque familiar" loading="lazy" class="zone-frame is-frame"><img src="media/zonas/zona-06-2.webp" alt="Zona 06 - Vista 02 - Desde los juegos infantiles" loading="lazy" class="zone-frame" hidden></div>
+          <figcaption><span>Visualización conceptual</span><div class="zone-choices"><button type="button" data-frame="0" aria-label="Imagen 1 de Skatepark y parque familiar" aria-pressed="true">01</button><button type="button" data-frame="1" aria-label="Imagen 2 de Skatepark y parque familiar" aria-pressed="false">02</button></div></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <div class="atlas-shell">
+  <section class="atlas wrap" id="plano" tabindex="-1" aria-label="Plano maestro">
+    <div class="section-head">
+      <p class="eyebrow"><span></span> Plano maestro</p>
+      <h2>Seguí el <em>río.</em></h2>
+      <p>Elegí un punto del plano para descubrir cómo se conectan los espacios.</p>
+    </div>
+    <div class="atlas-grid">
+      <div>
+        <figure class="map">
+          <img src="media/planta.webp" width="1295" height="1139" alt="Planta conceptual del conjunto, con el Río Torres alrededor de la isla central" loading="lazy">
+          <button style="--x:62.7%;--y:54%" data-place="rio" aria-label="Río Torres" aria-pressed="true"><span></span></button>
+          <button style="--x:52.1%;--y:66.3%" data-place="isla" aria-label="Isla y parque" aria-pressed="false"><span></span></button>
+          <button style="--x:62.9%;--y:36.5%" data-place="corriente" aria-label="La Corriente" aria-pressed="false"><span></span></button>
+          <button style="--x:65.6%;--y:29%" data-place="mercado" aria-label="Comercio y gastronomía" aria-pressed="false"><span></span></button>
+          <button style="--x:70.9%;--y:30%" data-place="parque" aria-label="Juego y movimiento" aria-pressed="false"><span></span></button>
+          <button style="--x:81%;--y:29%" data-place="oficinas" aria-label="Oficinas" aria-pressed="false"><span></span></button>
+          <button style="--x:30.7%;--y:54.2%" data-place="residencias" aria-label="Residencias 24" aria-pressed="false"><span></span></button>
+          <button style="--x:70%;--y:47.7%" data-place="nido" aria-label="El Nido" aria-pressed="false"><span></span></button>
+        </figure>
+        <a class="text-link plan-link" href="media/plan.webp" target="_blank" rel="noopener">Abrir plano conceptual completo</a>
+      </div>
+      <div class="map-detail">
+        <label for="places">Lugar en el plano</label>
+        <select id="places">
+          <option value="rio">Río Torres</option><option value="isla">Isla y parque</option>
+          <option value="corriente">La Corriente</option><option value="mercado">Comercio y gastronomía</option>
+          <option value="parque">Juego y movimiento</option><option value="oficinas">Oficinas</option>
+          <option value="residencias">Residencias 24</option><option value="nido">El Nido</option>
+        </select>
+        <figure><img id="place-image" src="media/rio.webp" width="1280" height="720" alt="Río Torres y su vegetación" loading="lazy"></figure>
+        <div aria-live="polite">
+          <p class="eyebrow" id="place-label">Fotografía del sitio</p>
+          <h3 id="place-title">Río Torres</h3>
+          <p id="place-description">El cauce y la vegetación de sus orillas dan forma al recorrido de El Respiro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="rio-inmersivo" id="rio-inmersivo" aria-labelledby="rio-inmersivo-titulo">
+    <img src="media/rio-inmersivo.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Una avenida nocturna de San José se convierte en un río turquesa entre rocas y vegetación tropical.">
+    <div class="rio-inmersivo-stage">
+      <div class="rio-inmersivo-copy">
+        <p class="eyebrow">Río Torres</p>
+        <h2 id="rio-inmersivo-titulo">Cuando la ciudad se vuelve río.</h2>
+      </div>
+    </div>
+  </section>
+  <section id="recorrido" class="film">
+    <img src="media/nido.webp" alt="El anfiteatro El Nido iluminado durante una función, en una visualización conceptual" loading="lazy" width="1280" height="720">
+    <div class="film-content">
+      <p class="eyebrow"><span></span> Recorrido conceptual</p>
+      <h2>Una mirada<br><em>desde el aire.</em></h2>
+      <a class="pill pink" href="media/vuelo.mp4" data-film>Reproducir vuelo 3D</a>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <img src="media/marca.png" alt="" width="88" height="111" loading="lazy">
+    <div><p class="footer-title">El Respiro</p><p>Río Torres · San José, Costa Rica</p></div>
+    <a class="text-link" href="#inicio">Volver al inicio</a>
+  </div>
+  <div class="wrap footer-note">El plano y los renders muestran el concepto del proyecto. Las fotografías documentan el sitio.</div>
+</footer>
+<dialog id="film-dialog" aria-labelledby="film-title">
+  <div class="dialog-head"><h2 id="film-title">Vuelo hacia la isla</h2><button type="button" class="pill" id="film-close">Cerrar</button></div>
+  <video controls playsinline preload="none" poster="media/hero-small.webp" aria-label="Recorrido aéreo conceptual hacia la isla"></video>
+  <p>Visualización conceptual de El Respiro.</p>
+</dialog>
+</body>
+</html>

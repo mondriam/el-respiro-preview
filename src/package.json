@@ -1,0 +1,13 @@
+{
+  "name": "respiro-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild maqueta.js --bundle --minify --format=iife --legal-comments=eof --outfile=../maqueta.bundle.js"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.3",
+    "three": "0.187.0"
+  }
+}
