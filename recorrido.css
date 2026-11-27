@@ -314,12 +314,13 @@ html.maqueta-iniciando { overflow: hidden; overscroll-behavior: none; }
 #model-copy .cinema-action[data-mode="walk"]::after {content:"↗"; margin-inline-start:.55em}
 @media (prefers-reduced-motion:no-preference) {
   .at-model:not(.is-touring) #model-copy .cinema-action[data-mode="walk"] {
-    animation: explora-entrada .45s ease-out both, explora-pulso 1.85s ease-in-out .55s 3;
+    background: transparent; color: #fff; animation: explora-entrada .45s ease-out both, explora-pulso 2s ease-in-out .55s 3 both;
   }
 }
 #model-copy .cinema-action[data-mode="walk"]:is(:hover,:focus-visible) {
   animation: none;
   background: #ffd08e;
+  color: #171009;
   outline: 2px solid #fff2d6;
   outline-offset: 4px;
 }
@@ -328,6 +329,6 @@ html.maqueta-iniciando { overflow: hidden; overscroll-behavior: none; }
   to {opacity:1; transform:translateY(0)}
 }
 @keyframes explora-pulso {
-  0%,100% {background:#ff9f00; box-shadow:0 0 0 0 #ff9f0000}
-  50% {background:#e78324; box-shadow:0 0 19px 5px #ff9f0066}
+  0%,24% {background:transparent; color:#fff; box-shadow:none}
+  25%,100% {background:#ff9f00; color:#171009; box-shadow:none}
 }
