@@ -303,3 +303,31 @@ html.maqueta-iniciando { overflow: hidden; overscroll-behavior: none; }
   background: #ffd3a7;
   color: #17130f;
 }
+
+/* The model sets at-model only after the opening camera move. */
+#model-copy .cinema-action[data-mode="walk"] {
+  background: var(--logo-orange);
+  border-color: #ffcc82;
+  color: #241506;
+  font-weight: 750;
+}
+#model-copy .cinema-action[data-mode="walk"]::after {content:"↗"; margin-inline-start:.55em}
+@media (prefers-reduced-motion:no-preference) {
+  .at-model:not(.is-touring) #model-copy .cinema-action[data-mode="walk"] {
+    animation: explora-entrada .45s ease-out both, explora-pulso 1.85s ease-in-out .55s 3;
+  }
+}
+#model-copy .cinema-action[data-mode="walk"]:is(:hover,:focus-visible) {
+  animation: none;
+  background: #ffd08e;
+  outline: 2px solid #fff2d6;
+  outline-offset: 4px;
+}
+@keyframes explora-entrada {
+  from {opacity:0; transform:translateY(12px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@keyframes explora-pulso {
+  0%,100% {background:#ff9f00; box-shadow:0 0 0 0 #ff9f0000}
+  50% {background:#e78324; box-shadow:0 0 19px 5px #ff9f0066}
+}
