@@ -298,3 +298,8 @@ html.maqueta-iniciando { overflow: hidden; overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .zone-stage .zone-shape, .zone-vertical .zone-stage .zone-shape { transform: none; }
 }
+
+#locales-creativos {
+  background: #ffd3a7;
+  color: #17130f;
+}
